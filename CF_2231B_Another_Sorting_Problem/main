@@ -1,0 +1,66 @@
+loop_amount = int(input())
+
+for x in range(loop_amount):
+    n = int(input())
+
+    NumList = list(map(int,input().split()))
+
+    i = 1
+
+    if(n<3):
+        print('YES')
+    else:
+        
+        MaxNum = NumList[0]
+        lowestusedallowedrange = 1000000000000
+        allowedrange = 1000000000000
+        allowedsmallest = 1000000000000
+        smallestallowedsmallest = 1000000000000
+        Dif = 0
+
+        Success = True
+        lastmax = True
+        i = 1
+
+        while i < n:
+            
+            if(MaxNum > NumList[i]):
+                lowestusedallowedrange = allowedrange
+
+                Dif = MaxNum - NumList[i]
+
+                if(lastmax == True):
+                    allowedsmallest = Dif
+                elif(allowedsmallest > Dif):
+                    allowedsmallest = Dif
+
+                lastmax = False
+
+                if((Dif > allowedsmallest)+(Dif > allowedrange)):
+                    Success = False
+            elif(MaxNum == NumList[i]):
+                i += 1
+                continue
+            else:
+                if(smallestallowedsmallest > allowedsmallest):
+                    smallestallowedsmallest = allowedsmallest
+                Dif = MaxNum - NumList[i]
+                if (lastmax == True):
+                    allowedrange += (NumList[i] - NumList[i-1])
+                elif (allowedrange > Dif):
+                    allowedrange = Dif
+                if (allowedrange > lowestusedallowedrange):
+                    allowedrange = lowestusedallowedrange
+                if (smallestallowedsmallest > lowestusedallowedrange):
+                    Success = False
+                MaxNum = NumList[i]
+                lastmax = True
+
+            if(Success==False):
+                break
+            i += 1
+        
+        if(Success):
+            print('YES')
+        else:
+            print('NO')

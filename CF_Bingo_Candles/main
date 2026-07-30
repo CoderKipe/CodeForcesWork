@@ -1,0 +1,45 @@
+import math
+
+prob_amount = int(input())
+
+for x in range(prob_amount):
+
+    n = int(input())
+
+    if n <= 1:
+        max = -1
+    else:
+        max = math.pow(n,2)-n
+
+    dict = {
+
+    }
+
+    
+    for y in range(n):
+
+        for i in input().split(' '):
+            
+            if i in dict:
+                dict[i] += 1
+            else:
+                dict[i] = 1
+    
+    val = list(dict.values())
+
+    pos = True
+
+    i=0
+    while i < len(val):
+        if val[i] > int(max):
+            print('NO')
+            pos = False
+            break
+        i += 1
+
+    if(pos):
+        print('YES')
+
+
+    
+

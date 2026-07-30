@@ -1,0 +1,17 @@
+loop_amount = int(input())
+
+def silly_loop(i,num):
+    while (i <= num):
+        print(i,end=' ')
+        i += 1
+
+for x in range(loop_amount):
+
+    num = int(input())
+    
+    silly_loop(1,num)
+    print('1 1',end=' ')
+    silly_loop(2,num)
+    silly_loop(2,num)
+    silly_loop(1,num)
+    print()
