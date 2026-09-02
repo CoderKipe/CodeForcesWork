@@ -1,0 +1,67 @@
+from enum import Enum
+
+class friend_type(Enum):
+    INTRO = 1
+    EXTRO = 2
+    OMNTI = 3
+
+class table:
+    def __init__(self, seats):
+        self.open_seats = seats
+        self.empty = True
+
+    def get_open_seats(self):
+        return self.open_seats
+    
+    def get_empty(self):
+        return self.empty
+    
+    def take_seat(self):
+        self.open_seats -= 1
+        self.empty = False
+
+loop_amount = int(input())
+
+for loop_0 in range(loop_amount):
+    NumList = list(map(int,input().split()))
+
+    n = NumList[0] #number of friends
+    x = NumList[1] #number of tables
+    s = NumList[2] #number of seats per table
+
+    friend_list = input()
+    friend = 0
+
+    TList = [None] * x
+    seated = 0
+
+    for loop_1 in range(x):
+        TList[loop_1] = table(s)
+    
+    for loop_2 in range(n):
+
+        #introvert handling, go through table list, check if one is empty, if one is empty
+        #take a seat there
+        if (friend_list[loop_2] == 'I'):
+            for loop_3 in range(x):
+                current_table = TList[loop_3]
+                if(current_table.get_empty() == True):
+                    current_table.take_seat()
+                    seated += 1
+                    break
+
+        #extrovert handling, go through table list, find one that isn't empty and has a seat, take seat
+        elif (friend_list[loop_2] == 'E'):
+            for loop_3 in range(x):
+                current_table = TList[loop_3]
+                if(current_table.get_empty() == False and current_table.get_open_seats() > 0):
+                    current_table.take_seat()
+                    seated += 1
+                    break
+
+        #todo add amnivert handling
+        else:
+            break
+
+
+    print(seated)

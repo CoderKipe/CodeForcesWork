@@ -20,6 +20,7 @@ for x in range(loop_amount):
 
         Success = True
         lastmax = True
+        lastequal = False
         i = 1
 
         while i < n:
@@ -39,11 +40,10 @@ for x in range(loop_amount):
                 if((Dif > allowedsmallest)+(Dif > allowedrange)):
                     Success = False
             elif(MaxNum == NumList[i]):
+                lastequal = True
                 i += 1
                 continue
             else:
-                if(smallestallowedsmallest > allowedsmallest):
-                    smallestallowedsmallest = allowedsmallest
                 Dif = MaxNum - NumList[i]
                 if (lastmax == True):
                     allowedrange += (NumList[i] - NumList[i-1])
